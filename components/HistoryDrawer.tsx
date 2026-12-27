@@ -22,18 +22,18 @@ export const HistoryDrawer: React.FC<HistoryDrawerProps> = ({ isOpen, onClose, h
       )}
 
       {/* Drawer */}
-      <div className={`fixed top-0 right-0 h-full w-full md:w-96 bg-modern-white text-modern-black border-l-4 border-black z-[110] transition-transform duration-300 transform ${isOpen ? 'translate-x-0' : 'translate-x-full'}`}>
+      <div inert={!isOpen} aria-hidden={!isOpen} className={`fixed top-0 right-0 h-full w-full md:w-96 bg-modern-white text-modern-black border-l-4 border-black z-[110] transition-transform duration-300 transform ${isOpen ? 'translate-x-0' : 'translate-x-full'}`}>
         <div className="p-6 flex flex-col h-full">
           <div className="flex justify-between items-center mb-8 border-b-4 border-black pb-4">
-            <h2 className="font-display font-bold text-2xl uppercase flex items-center gap-2">
+            <h2 className="font-display font-bold text-lg md:text-2xl uppercase flex items-center gap-2">
               <Clock className="stroke-[3px]" /> Past Decisions
             </h2>
-            <button onClick={onClose} className="hover:bg-modern-black hover:text-white p-1 border-2 border-transparent hover:border-black transition-colors">
+            <button aria-label="Close history" onClick={onClose} className="hover:bg-modern-black hover:text-white p-1 border-2 border-transparent hover:border-black transition-colors">
               <X size={32} />
             </button>
           </div>
 
-          <div className="flex-1 overflow-y-auto space-y-4">
+          <div className="flex-1 overflow-y-auto space-y-4 [overflow-wrap:anywhere]">
             {history.length === 0 ? (
               <div className="text-center font-mono text-gray-400 mt-20">
                 No battles recorded yet.

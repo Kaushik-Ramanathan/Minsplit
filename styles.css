@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Keep the colored persona cards intact when the landing theme changes. */
+html:not(.dark) .landing {
+  background: #fafafa;
+  color: #111;
+}
+html:not(.dark) .landing nav {
+  background: #fafafaf5;
+  border-color: #ddd;
+}
+html:not(.dark) .landing :is(nav, header, #protocol) .text-modern-white,
+html:not(.dark) .landing nav :is(a, button):hover {
+  color: #111;
+}
+html:not(.dark) .landing :is(nav, header, #protocol) .text-card-lime {
+  color: #436515;
+}
+html:not(.dark) .landing h2 span {
+  color: #fff;
+  -webkit-text-stroke: 1px #111;
+}
+html:not(.dark) .landing .text-neutral-500 {
+  color: #525252;
+}
+html:not(.dark) .landing section > button {
+  border: 3px solid black;
+}

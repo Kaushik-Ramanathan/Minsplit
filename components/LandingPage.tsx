@@ -1,14 +1,11 @@
 
 import React, { useState, useEffect } from 'react';
-import { ArrowUpRight, Menu, Brain, Heart, Zap, Search, ChevronRight, Layers, Activity, Shield, Terminal, Command, Cpu, Globe, Target, Fingerprint, Crosshair, Box, GitCommit, Binary, AlertCircle, ArrowRight, Sparkles, Clock, Radio, ZapOff, Code2, Database, Scan, Split, RefreshCcw, Lock, Share2 } from 'lucide-react';
-import { NeoCard, NeoBadge } from './NeobrutalistComponents';
+import { Heart, Zap, Fingerprint, Binary, ArrowRight, Sparkles, Lock } from 'lucide-react';
 import { ScrollReveal } from './ScrollReveal';
 import { APP_NAME } from '../constants';
 
 interface LandingPageProps {
   onStart: (query: string) => void;
-  isDarkMode: boolean;
-  toggleTheme: () => void;
   onOpenHistory: () => void;
 }
 
@@ -47,7 +44,7 @@ const WordPopHeader = () => {
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      <span className="font-sans font-light italic tracking-tight text-neutral-700 text-[4rem] md:text-[8rem] lg:text-[11rem] lowercase leading-none block transition-all duration-700 group-hover/wordpop:text-white group-hover/wordpop:-translate-y-4 group-hover/wordpop:scale-[1.02] relative z-10">
+      <span className="font-sans font-light italic tracking-tight text-neutral-700 text-[min(15vw,11rem)] lowercase leading-none block transition-all duration-700 group-hover/wordpop:text-white group-hover/wordpop:-translate-y-4 group-hover/wordpop:scale-[1.02] relative z-10">
         the maybe.
       </span>
       {isHovered && popWords.map((word, i) => (
@@ -105,7 +102,7 @@ const VoiceCard = ({ id, index, title, description, color, visual: Visual, delay
           </div>
           <ArrowRight size={28} className="opacity-0 group-hover:opacity-100 transition-all translate-x-4 group-hover:translate-x-0" />
         </div>
-        <h3 className="text-4xl md:text-5xl lg:text-6xl font-display font-black leading-[1] tracking-tighter mb-8 uppercase whitespace-nowrap group-hover:-translate-x-1 transition-transform duration-700">
+        <h3 className="text-[min(7vw,3.5rem)] md:text-[min(3.5vw,3.5rem)] font-display font-black leading-[1] tracking-tighter mb-8 uppercase group-hover:-translate-x-1 transition-transform duration-700">
           {title}
         </h3>
         <div className="h-[4px] w-full bg-black/5 mb-8 group-hover:w-1/3 transition-all duration-1000" />
@@ -172,7 +169,7 @@ const SynthesisVoiceVisual = () => (
   </div>
 );
 
-export const LandingPage: React.FC<LandingPageProps> = ({ onStart, isDarkMode, toggleTheme, onOpenHistory }) => {
+export const LandingPage: React.FC<LandingPageProps> = ({ onStart, onOpenHistory }) => {
   const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
@@ -200,7 +197,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onStart, isDarkMode, t
   };
 
   return (
-    <div className="w-full min-h-screen flex flex-col bg-modern-black text-modern-white p-6 md:p-12 relative overflow-x-hidden selection:bg-card-lime selection:text-modern-black">
+    <div className="landing w-full min-h-screen flex flex-col bg-modern-black text-modern-white p-6 md:p-12 relative overflow-x-clip selection:bg-card-lime selection:text-modern-black">
       <div className="fixed top-0 left-0 w-full h-0.5 z-[100]">
         <div className="h-full bg-card-lime transition-all duration-150 ease-out" style={{ width: `${scrollProgress}%` }} />
       </div>
@@ -212,6 +209,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onStart, isDarkMode, t
           </div>
           <span className="group-hover:translate-x-1 transition-transform">{APP_NAME.toLowerCase()}.</span>
         </div>
+        <button onClick={() => onStart('')} className="ml-auto mr-4 md:mr-8 text-xs font-bold text-card-lime uppercase tracking-widest">Start</button>
+        <button onClick={onOpenHistory} className="lg:hidden text-xs uppercase tracking-widest">History</button>
         <div className="hidden lg:flex items-center gap-12 font-bold text-[10px] uppercase tracking-[0.5em] text-neutral-600">
           <a href="#protocol" onClick={(e) => scrollTo(e, 'protocol')} className="hover:text-modern-white transition-colors">Protocol</a>
           <a href="#voices" onClick={(e) => scrollTo(e, 'voices')} className="hover:text-modern-white transition-colors">Voices</a>
@@ -229,8 +228,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onStart, isDarkMode, t
         <ScrollReveal animation="scale-up" delay={50}>
           <div className="group/hero-title relative flex flex-col select-none items-start cursor-default">
               <WordPopHeader />
-              <LetterSlideText text="Synthesis" colorClass="text-modern-white" baseClass="text-[4.5rem] md:text-[11rem] lg:text-[14rem] uppercase font-black leading-[0.75] tracking-[-0.08em]" triggerClass="group-hover/hero-title" />
-              <LetterSlideText text="_Locked." colorClass="text-card-lime" baseClass="text-[4.5rem] md:text-[11rem] lg:text-[14rem] uppercase font-black leading-[0.75] tracking-[-0.08em]" triggerClass="group-hover/hero-title" />
+              <LetterSlideText text="Synthesis" colorClass="text-modern-white" baseClass="text-[min(14.5vw,14rem)] uppercase font-black leading-[0.75] tracking-[-0.08em]" triggerClass="group-hover/hero-title" />
+              <LetterSlideText text="_Locked." colorClass="text-card-lime" baseClass="text-[min(14.5vw,14rem)] uppercase font-black leading-[0.75] tracking-[-0.08em]" triggerClass="group-hover/hero-title" />
           </div>
         </ScrollReveal>
         
@@ -263,12 +262,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onStart, isDarkMode, t
                  <div className="absolute inset-0 bg-[linear-gradient(-45deg,transparent_48%,rgba(241,183,213,0.3)_49%,rgba(241,183,213,0.3)_51%,transparent_52%)] bg-[length:120px_120px] animate-neural-grid-move delay-500" />
               </div>
 
-              <h2 className="text-6xl md:text-8xl lg:text-[12rem] font-display font-black tracking-[-0.06em] leading-[0.8] text-modern-white uppercase italic transition-all group-hover/fracture-title:tracking-[-0.03em] relative z-10">
+              <h2 className="text-[min(8vw,10rem)] font-display font-black tracking-[-0.06em] leading-[0.8] text-modern-white uppercase italic transition-all group-hover/fracture-title:tracking-[-0.03em] relative z-10">
                 NEURAL FRACTION
               </h2>
               <div className="flex items-center gap-6 md:gap-12 w-full mt-2 md:mt-4 relative z-10">
                  <div className="flex-1 max-w-max">
-                    <LetterSlideText text="& SYNTHESIS" colorClass="text-neutral-500" baseClass="text-4xl md:text-6xl lg:text-9xl font-sans font-thin tracking-[0.2em] md:tracking-[0.4em] uppercase leading-[0.8]" triggerClass="group-hover/fracture-title" />
+                    <LetterSlideText text="& SYNTHESIS" colorClass="text-neutral-500" baseClass="text-[min(6vw,6rem)] font-sans font-thin tracking-[0.2em] md:tracking-[0.4em] uppercase leading-[0.8]" triggerClass="group-hover/fracture-title" />
                  </div>
                  <div className="h-[1px] flex-1 bg-gradient-to-r from-neutral-800 to-transparent hidden md:block"></div>
                  <div className="p-2 border-[0.5px] border-white/20 font-mono text-[10px] text-white/20 hidden xl:block uppercase">V.092_SYNC</div>
@@ -280,6 +279,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onStart, isDarkMode, t
         <div className="flex flex-col gap-48 md:gap-80 relative z-10">
           <PhaseNode step="01" title="Dilemma Ingest" desc="Parsing intent, context, and latent bias to create a pure data-stream for processing." icon={Fingerprint} delay={100} active />
           <PhaseNode step="02" title="Duality Fracture" desc="Instant bisection of perspectives into ROI-driven logic and resonance-seeking modules." icon={Binary} delay={200} active />
+          <PhaseNode step="03" title="Debate" desc="Logic and Emotion take turns challenging each other's assumptions over two rounds." icon={ArrowRight} delay={300} active />
           <PhaseNode step="04" title="Synthesis Lock" desc="The final unified output. A path forward that respects structural integrity and human resonance." icon={Lock} delay={400} active />
         </div>
       </section>
@@ -287,10 +287,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onStart, isDarkMode, t
       <section id="voices" className="mb-64 md:mb-96 px-4 max-w-[110rem] mx-auto w-full scroll-mt-32 relative">
         <div className="mb-32 md:mb-48 relative z-10">
           <ScrollReveal animation="fade-up">
-            <h2 className="text-6xl md:text-[12rem] font-display font-black tracking-tighter leading-[0.8] mb-12 uppercase italic text-balance">PERSONA <br/> <span className="text-neutral-900 [-webkit-text-stroke:1px_white] not-italic">ARCHITECTS</span></h2>
+            <h2 className="text-[min(7vw,9rem)] font-display font-black tracking-tighter leading-[0.8] mb-12 uppercase italic text-balance">PERSONA <br/> <span className="text-neutral-900 [-webkit-text-stroke:1px_white] not-italic">ARCHITECTS</span></h2>
           </ScrollReveal>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 items-stretch relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-stretch relative z-10">
           <VoiceCard id="voice-logic" index="01" title="LOGIC KERNEL" description="Data-driven binary stripping of noise. ROI focused analysis." color="bg-card-pink" visual={LogicVoiceVisual} delay={0} />
           <VoiceCard id="voice-emotion" index="02" title="HEART SYNC" description="Analyzing human impact, vibey alignment, and gut feelings." color="bg-card-lime" visual={EmotionVoiceVisual} delay={100} />
           <VoiceCard id="voice-matrix" index="03" title="DUAL X" description="Battleground where personas collide. Exposing fracture points." color="bg-card-orange" visual={MatrixVoiceVisual} delay={200} />
@@ -300,11 +300,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onStart, isDarkMode, t
 
       <section className="py-64 flex flex-col items-center text-center">
         <ScrollReveal animation="scale-up">
-          <h2 className="text-6xl md:text-[12rem] font-display font-black tracking-[-0.08em] leading-[0.7] mb-24 uppercase italic">TERMINATE <br/> <span className="text-neutral-900 [-webkit-text-stroke:1px_rgba(255,255,255,0.2)] hover:text-white hover:[-webkit-text-stroke:0px] transition-all cursor-default not-italic">DOUBT.</span></h2>
+          <h2 className="text-[min(7vw,9rem)] font-display font-black tracking-[-0.08em] leading-[0.7] mb-24 uppercase italic">TERMINATE <br/> <span className="text-neutral-900 [-webkit-text-stroke:1px_rgba(255,255,255,0.2)] hover:text-white hover:[-webkit-text-stroke:0px] transition-all cursor-default not-italic">DOUBT.</span></h2>
         </ScrollReveal>
-        <button onClick={() => onStart('')} className="bg-modern-white text-modern-black px-16 py-10 rounded-none text-3xl md:text-6xl font-display font-black hover:translate-x-4 transition-all flex items-center gap-10 shadow-[20px_20px_0px_0px_rgba(204,243,129,0.3)] active:translate-x-2 group relative overflow-hidden">
+        <button onClick={() => onStart('')} className="bg-modern-white text-modern-black max-w-full px-5 md:px-10 py-7 rounded-none text-[min(5.5vw,3.5rem)] font-display font-black hover:translate-x-4 transition-all flex items-center gap-3 md:gap-10 shadow-[20px_20px_0px_0px_rgba(204,243,129,0.3)] active:translate-x-2 group relative overflow-hidden">
           <span className="relative z-10">START_SYNC</span>
-          <Zap size={48} fill="currentColor" className="relative z-10 group-hover:rotate-12 transition-transform" />
+          <Zap size={48} fill="currentColor" className="size-6 md:size-12 relative z-10 group-hover:rotate-12 transition-transform" />
           <div className="absolute inset-0 bg-card-lime translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
         </button>
       </section>
@@ -341,18 +341,18 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onStart, isDarkMode, t
 
 const PhaseNode = ({ step, title, desc, icon: Icon, delay, active }: { step: string, title: string, desc: string, icon: any, delay: number, active?: boolean }) => (
   <ScrollReveal animation="fade-up" delay={delay}>
-    <div className={`relative group flex flex-col md:flex-row items-center gap-12 md:gap-24 transition-all duration-1000 ${active ? 'opacity-100' : 'opacity-10'}`}>
+    <div className={`relative group flex flex-col lg:flex-row items-center gap-12 lg:gap-16 transition-all duration-1000 ${active ? 'opacity-100' : 'opacity-10'}`}>
       <div className="relative shrink-0 z-20 group-hover:-translate-x-6 transition-transform duration-700">
          <div className="w-32 h-32 md:w-48 md:h-48 border border-white/10 flex items-center justify-center transition-all duration-700 relative group-hover:border-card-lime group-hover:bg-white/5">
             <Icon size={40} className="md:size-14 z-10 group-hover:text-card-lime transition-all" strokeWidth={1} />
             <div className="absolute top-3 left-3 font-mono text-[10px] text-white/20">{step}</div>
          </div>
       </div>
-      <div className="flex-1 space-y-4 md:space-y-6 text-center md:text-left z-10 transition-all duration-700 group-hover:translate-x-8">
-         <div className="flex items-center justify-center md:justify-start gap-4">
+      <div className="flex-1 space-y-4 md:space-y-6 text-center lg:text-left z-10 transition-all duration-700 lg:group-hover:translate-x-4">
+         <div className="flex items-center justify-center lg:justify-start gap-4">
             <span className="font-mono text-[10px] text-neutral-600 tracking-[1em] font-bold uppercase">{step} // PROTOCOL</span>
          </div>
-         <h3 className="text-5xl md:text-8xl font-display font-black tracking-tighter uppercase leading-[0.8]">{title}</h3>
+         <h3 className="text-[min(7vw,5rem)] font-display font-black tracking-tighter uppercase leading-[0.8]">{title}</h3>
          <p className="text-base md:text-2xl text-neutral-500 max-w-2xl font-normal leading-tight italic">{desc}</p>
       </div>
     </div>

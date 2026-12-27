@@ -10,8 +10,8 @@ export interface DecisionResponse {
 
 export interface ChatMessage {
   id: string;
-  role: 'user' | 'system' | 'assistant';
-  content?: string; // For user messages
+  role: 'user' | 'assistant';
+  content?: string;
   decisionData?: DecisionResponse; // For AI responses
   timestamp: number;
 }
